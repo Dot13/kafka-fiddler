@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: kafka-performance-test
+server:
+  port: 8081
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      batch-size: 16384
+      buffer-memory: 33554432
+      linger-ms: 10
+      acks: 1
+
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500          # Test this
+      max-poll-interval-ms: 30000    # Test this
+      fetch-max-wait-ms: 500
+      fetch-min-size: 1
+      fetch-max-bytes: 52428800
+
+    listener:
+      type: single
+      concurrency: 4                 # Test this
+      poll-timeout: 1000
+      ack-mode: manual
+
+# Performance test configuration
+performance:
+  test:
+    message-size: 1000
+    topic-prefix: "perf-test"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: metrics,health,info
